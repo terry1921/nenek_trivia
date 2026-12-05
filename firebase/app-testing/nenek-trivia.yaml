@@ -1,0 +1,99 @@
+tests:
+  - id: pantalla-inicio-sesion
+    displayName: Pantalla de bienvenida y acceso
+    steps:
+      - goal: Espera a que termine la pantalla de carga de la aplicación.
+        finalScreenAssertion: >-
+          Se muestra la bienvenida a Nenek Trivia, los botones para iniciar sesión con Google y Facebook y el enlace Política de privacidad.
+
+  - id: iniciar-sesion-google
+    displayName: Iniciar sesión con Google
+    steps:
+      - goal: Selecciona Inicia sesión con Google y completa el acceso con la cuenta de prueba disponible en el dispositivo.
+        hint: Si aparece un selector de cuentas, selecciona la cuenta de prueba. No crees cuentas nuevas.
+        finalScreenAssertion: >-
+          Se muestra la pantalla Inicio con Jugar Trivia y la navegación inferior.
+
+  - id: navegacion-principal
+    displayName: Navegar por las pantallas principales
+    prerequisiteTestCaseId: iniciar-sesion-google
+    steps:
+      - goal: Abre Mi Perfil desde la barra inferior.
+        finalScreenAssertion: Se muestran los datos del perfil y la Barra de conocimientos.
+      - goal: Abre Tabla desde la barra inferior y espera a que termine la carga.
+        finalScreenAssertion: Se muestra la pantalla de clasificación y la barra de navegación inferior.
+      - goal: Abre Opciones desde la barra inferior.
+        finalScreenAssertion: Se muestran SONIDO Y APARIENCIA y Tema de la aplicación.
+      - goal: Regresa a Inicio desde la barra inferior.
+        finalScreenAssertion: Se muestra Jugar Trivia.
+
+  - id: perfil-conocimientos
+    displayName: Revisar el perfil y las categorías
+    prerequisiteTestCaseId: iniciar-sesion-google
+    steps:
+      - goal: Abre Mi Perfil y espera a que cargue.
+        finalScreenAssertion: Se muestran el perfil y la Barra de conocimientos.
+      - goal: Desplázate hacia abajo para revisar las categorías de conocimientos.
+        finalScreenAssertion: Se muestran categorías de conocimientos con sus porcentajes.
+
+  - id: clasificacion-actualizar
+    displayName: Consultar y actualizar la clasificación
+    prerequisiteTestCaseId: iniciar-sesion-google
+    steps:
+      - goal: Abre Tabla y espera a que finalice la carga.
+        finalScreenAssertion: Se muestra la clasificación o una pantalla vacía sin indicador de carga permanente.
+      - goal: Desliza hacia abajo sobre la clasificación para actualizarla y espera a que termine.
+        finalScreenAssertion: La pantalla Tabla permanece visible sin indicador de carga permanente.
+
+  - id: tema-apariencia
+    displayName: Cambiar el tema de la aplicación
+    prerequisiteTestCaseId: iniciar-sesion-google
+    steps:
+      - goal: Abre Opciones y selecciona Tema de la aplicación.
+        finalScreenAssertion: Se muestran las opciones Claro, Oscuro y Predeterminado por el sistema.
+      - goal: Selecciona Oscuro.
+        finalScreenAssertion: Se cierra el diálogo y la opción de tema indica Oscuro.
+      - goal: Abre Tema de la aplicación y selecciona Claro.
+        finalScreenAssertion: Se cierra el diálogo y la opción de tema indica Claro.
+      - goal: Abre Tema de la aplicación y selecciona Predeterminado por el sistema.
+        finalScreenAssertion: La opción de tema indica Predeterminado por el sistema.
+
+  - id: vibracion-preferencia
+    displayName: Cambiar y consultar la preferencia de vibración
+    prerequisiteTestCaseId: iniciar-sesion-google
+    steps:
+      - goal: Abre Opciones y cambia el interruptor Vibración al responder.
+        finalScreenAssertion: El interruptor Vibración al responder cambia de estado.
+      - goal: Abre Inicio y luego vuelve a Opciones.
+        finalScreenAssertion: El interruptor Vibración al responder conserva el estado seleccionado.
+      - goal: Cambia nuevamente el interruptor Vibración al responder.
+        finalScreenAssertion: El interruptor cambia al estado anterior.
+
+  - id: cancelar-eliminacion
+    displayName: Revisar y cancelar la eliminación de cuenta
+    prerequisiteTestCaseId: iniciar-sesion-google
+    steps:
+      - goal: Abre Opciones y selecciona Eliminar cuenta.
+        hint: Desplázate hacia abajo si la opción no está visible. No verifiques la identidad ni confirmes la eliminación.
+        finalScreenAssertion: Aparece el diálogo Eliminar cuenta con la advertencia y la opción Cancelar.
+      - goal: Selecciona Cancelar.
+        finalScreenAssertion: El diálogo se cierra y la pantalla Opciones sigue visible.
+
+  - id: partida-tiempo-agotado
+    displayName: Agotar el tiempo y reiniciar la partida
+    prerequisiteTestCaseId: iniciar-sesion-google
+    steps:
+      - goal: En Inicio selecciona Jugar Trivia y espera a que aparezca una pregunta.
+        finalScreenAssertion: Se muestra una pregunta con respuestas y un indicador de tiempo.
+      - goal: Espera sin seleccionar ninguna respuesta hasta que termine el tiempo.
+        finalScreenAssertion: Se muestra Game Over con la puntuación y la opción Nuevo juego.
+      - goal: Selecciona Nuevo juego.
+        finalScreenAssertion: Se muestra una nueva pregunta con respuestas y el tiempo de una nueva partida.
+
+  - id: cerrar-sesion
+    displayName: Cerrar sesión
+    prerequisiteTestCaseId: iniciar-sesion-google
+    steps:
+      - goal: Abre Opciones y selecciona Cerrar sesión.
+        hint: Desplázate hacia abajo si la opción no está visible.
+        finalScreenAssertion: Se muestra la pantalla de bienvenida con las opciones de inicio de sesión.

@@ -53,6 +53,7 @@ local.properties
 # Generated files
 captures/
 output.json
+app/fenixartsPlaystore/release/mapping.txt
 
 # Logs
 *.log
