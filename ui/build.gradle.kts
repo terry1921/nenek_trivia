@@ -97,7 +97,6 @@ dependencies {
     implementation(libs.compose.ui.preview)
     implementation(libs.compose.material3)
     implementation(libs.androidx.navigation)
-    implementation(libs.play.services.games)
     implementation(libs.play.services.auth)
     implementation(libs.facebook.login)
     implementation(libs.androidx.activity.compose)

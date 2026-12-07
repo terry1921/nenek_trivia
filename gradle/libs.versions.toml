@@ -74,7 +74,6 @@ testRunner = "1.7.0"
 androidxArchCore = "2.2.0"
 baseAdapter = "1.0.4"
 swiperefreshlayout = "1.2.0"
-playServicesGames = "25.0.0"
 uiText = "1.12.1"
 
 [plugins]
@@ -181,6 +180,5 @@ compose-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-mani
 # customViews
 baseAdapter = { group = "com.github.skydoves", name = "baserecyclerviewadapter", version.ref = "baseAdapter" }
 androidx-swiperefreshlayout = { group = "androidx.swiperefreshlayout", name = "swiperefreshlayout", version.ref = "swiperefreshlayout" }
-play-services-games = { group = "com.google.android.gms", name = "play-services-games", version.ref = "playServicesGames" }
 play-services-auth = { group = "com.google.android.gms", name = "play-services-auth", version.ref = "playServicesAuth" }
 facebook-login = { group = "com.facebook.android", name = "facebook-login", version.ref = "facebookLogin" }
